@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr" data-page="about">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="À propos | Jonathan Audinot | Bonjour, moi c'est Jonathan." data-description-en="About me | Jonathan Audinot | Hi, I'm Jonathan.">
+<title>À propos | Jonathan Audinot</title>
+<link rel="stylesheet" href="assets/css/styles.css">
+<script src="assets/js/main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main" data-t="skip">Aller au contenu</a>
+<header class="shell site-header">
+  <button class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-controls="navigation" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path class="hamburger" d="M3 6H21M3 12H21M3 18H21"/><path class="close" d="M5 5L19 19M19 5L5 19"/></svg></button>
+  <nav class="site-nav" id="navigation" aria-label="Navigation principale" data-aria="nav">
+    <a href="index.html" data-t="home">Accueil</a>
+    <a href="projets.html" data-t="projects">Projets</a>
+    <a href="a-propos.html" aria-current="page" data-t="about">À propos</a>
+  </nav>
+  <div class="language" role="group" aria-label="Langue" data-aria="language">
+    <button type="button" data-lang="fr" lang="fr" aria-label="Français" aria-pressed="true">FR</button>
+    <span aria-hidden="true">/</span>
+    <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
+  </div>
+</header>
+<main class="shell about" id="main" tabindex="-1">
+  <div class="about-inner">
+    <section class="about-hero" aria-labelledby="page-title">
+      <div class="about-intro">
+        <h1 class="eyebrow" id="page-title" data-t="about">À propos</h1>
+        <p class="h1 about-greeting" data-t="greeting">Bonjour, moi c'est Jonathan.</p>
+        <p class="cv-status"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3H14L19 8V21H5Z M14 3V8H19 M8 12H16 M8 16H16"/></svg><span data-t="cvStatus">CV disponible prochainement</span></p>
+      </div>
+      <img class="portrait" src="assets/images/portrait-a-propos.svg" width="260" height="260" data-alt="portrait" alt="Emplacement provisoire du portrait">
+    </section>
+    <div class="body-copy about-copy">
+      <p data-t="aboutP1">J'ai toujours aimé l'informatique, mais c'est au cours de ma reconversion professionnelle que j'ai découvert l'analyse de données. J'aime explorer les données, repérer des tendances, chercher à les expliquer et vérifier mes hypothèses. Il arrive que les résultats contredisent mon intuition, et c'est justement ce qui rend l'exercice intéressant.</p>
+      <p data-t="aboutP2">J'aime aussi rendre les informations complexes compréhensibles et en tirer des conclusions utiles à la prise de décision.</p>
+      <p data-t="aboutP3">Cette curiosité m'a amené à approfondir les mathématiques et à m'intéresser à l'épistémologie, qui nourrit ma réflexion sur la fiabilité des sources et les limites de nos interprétations.</p>
+      <p data-t="aboutP4">Je m'intéresse aussi à l'intelligence artificielle. Comprendre ses mécanismes m'a permis de passer de l'émerveillement à l'expérimentation, sans perdre de vue les risques qu'elle soulève.</p>
+      <p data-t="aboutP5">Mon objectif est de devenir Data Analyst et d'élargir mes connaissances en science des données, notamment en machine learning. J'apprends beaucoup par moi-même et mes projets me permettent de mettre mes connaissances en pratique.</p>
+    </div>
+  </div>
+</main>
+<footer class="shell site-footer">
+    <span>© 2026 Jonathan Audinot</span>
+    <a href="mentions-legales.html" data-t="legal">Mentions légales et confidentialité</a>
+</footer>
+</body>
+</html>

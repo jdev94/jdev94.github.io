@@ -547,3 +547,164 @@ html:not(.js) .language {
 .site-nav a,.links a {
   min-inline-size: 44px;
 }
+
+/* Projects layout */
+.projects {
+  --crane: 560px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s24);
+  padding-block: var(--s48);
+  animation: appear var(--fade) ease both;
+}
+
+.project-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--s16);
+  margin-block: auto;
+  min-width: 0;
+}
+
+.project-illustration {
+  display: block;
+  width: min(100%, var(--crane));
+  height: auto;
+}
+
+.project-status {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.5;
+  font-weight: 500;
+  color: var(--blue);
+}
+
+@media (max-width: 850px) {
+  .projects {
+    --crane: 480px;
+    padding-block: var(--s40) var(--s48);
+  }
+}
+
+@media (min-width: 681px) and (max-height: 800px) {
+  .projects {
+    padding-block: var(--s24);
+    gap: var(--s16);
+  }
+
+  .project-illustration {
+    width: min(100%, var(--crane), max(240px, calc((100dvh - 350px) * 4 / 3)));
+  }
+}
+
+@media (max-width: 680px) {
+  .projects {
+    --crane: 100%;
+    padding-block: var(--s32) var(--s48);
+    gap: var(--s32);
+  }
+
+  .project-content {
+    margin-block: 0 auto;
+  }
+
+  .project-illustration {
+    max-width: 480px;
+  }
+
+  .project-status {
+    font-size: 1.125rem;
+  }
+}
+
+/* About layout */
+.about {
+  --portrait-about: 250px;
+  animation: appear var(--fade) ease both;
+}
+
+.about-inner {
+  max-width: 850px;
+  margin-inline: auto;
+  min-width: 0;
+}
+
+.about-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, var(--portrait-about));
+  gap: var(--s64);
+  align-items: center;
+  margin-bottom: var(--s32);
+}
+
+.about-intro {
+  min-width: 0;
+}
+
+.about-greeting {
+  overflow-wrap: anywhere;
+  max-width: 500px;
+}
+
+.about .cv-status {
+  display: flex;
+  align-items: center;
+  gap: var(--s8);
+  margin: var(--s24) 0 0;
+  font-size: .875rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.cv-status svg {
+  flex: none;
+}
+
+.about .portrait {
+  display: block;
+  width: 100%;
+  max-width: var(--portrait-about);
+  margin: 0;
+  justify-self: end;
+  animation: appear var(--portrait-fade) ease both;
+}
+
+.about-copy p {
+  margin: 0 0 var(--s24);
+}
+
+.about-copy p:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 850px) {
+  .about {
+    --portrait-about: 210px;
+  }
+
+  .about-hero {
+    gap: var(--s32);
+  }
+}
+
+@media (max-width: 680px) {
+  .about {
+    --portrait-about: 185px;
+  }
+
+  .about-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s24);
+  }
+
+  .about .portrait {
+    justify-self: start;
+  }
+
+  .about .cv-status {
+    margin-top: var(--s16);
+  }
+}
