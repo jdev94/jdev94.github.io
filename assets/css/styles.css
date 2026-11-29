@@ -701,10 +701,68 @@ html:not(.js) .language {
   }
 
   .about .portrait {
-    justify-self: start;
+    justify-self: center;
   }
 
   .about .cv-status {
     margin-top: var(--s16);
   }
+}
+
+/* Legal notice and privacy policy */
+.legal {
+  animation: appear var(--fade) ease both;
+}
+
+.legal article {
+  max-width: 760px;
+  min-width: 0;
+  color: var(--blue);
+  font-size: 1rem;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.legal h1,
+.legal h2,
+.legal h3 {
+  color: var(--ink);
+}
+
+.legal .date {
+  font-size: .875rem;
+  line-height: 1.6;
+  color: var(--muted);
+  margin: var(--s16) 0 var(--s24);
+}
+
+.legal p {
+  margin: 0 0 var(--s16);
+}
+
+.legal section {
+  margin-top: var(--s32);
+}
+
+.legal h2 {
+  margin-bottom: var(--s16);
+}
+
+.legal h3 {
+  margin: var(--s24) 0 var(--s12);
+}
+
+.legal section p:last-child {
+  margin-bottom: 0;
+}
+
+.legal article a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  transition: color var(--transition);
+}
+
+.legal article a:hover {
+  color: var(--ink);
 }

@@ -5,6 +5,7 @@
   const menu = document.querySelector('.menu-toggle');
   const nav = document.querySelector('.site-nav');
   const languageButtons = document.querySelectorAll('[data-lang]');
+  const legalArticles = document.querySelectorAll('.legal article[lang]');
   const mobile = window.matchMedia('(max-width: 680px)');
   const storageKey = 'portfolioLanguage';
   const labels = {
@@ -79,6 +80,9 @@
   function setLanguage(value) {
     language = value === 'en' ? 'en' : 'fr';
     root.lang = language;
+    legalArticles.forEach(article => {
+      article.hidden = article.lang !== language;
+    });
     translate('[data-t]', 't', (element, text) => { element.textContent = text; });
     translate('[data-aria]', 'aria', (element, text) => element.setAttribute('aria-label', text));
     translate('[data-alt]', 'alt', (element, text) => { element.alt = text; });
