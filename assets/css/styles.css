@@ -1573,6 +1573,12 @@ html:not(.js) .language {
   }
 }
 
+@media (width > 850px) {
+  .study .deliverable figure:has(.viewer-trigger-label) {
+    margin-block-start: calc(-1 * var(--control-min));
+  }
+}
+
 @media (max-width: 680px) {
   .study .resource-link {
     grid-template-columns: minmax(0,1fr);
