@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<meta name="description" content="Projets | Jonathan Audinot | Work in Progress" data-description-en="Projects | Jonathan Audinot | Work in Progress">
+<meta name="description" content="Découvrez mes projets en Data Analytics et Intelligence Artificielle." data-description-en="Explore my projects in Data Analytics and Artificial Intelligence.">
 <title>Projets | Jonathan Audinot</title>
 <link rel="canonical" href="https://jonathanaudinot.fr/projets.html">
 <meta property="og:type" content="website">
@@ -41,12 +41,31 @@
     <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
   </div>
 </header>
-<main class="shell projects" id="main" tabindex="-1">
+<main class="shell catalogue" id="main" tabindex="-1">
   <h1 data-t="projects">Projets</h1>
-  <div class="project-content">
-    <img class="project-illustration" src="assets/images/chantier.svg" width="360" height="270" alt="">
-    <p class="project-status" lang="en">Work in Progress</p>
-  </div>
+  <article class="project-entry">
+    <div class="project-intro">
+      <p class="project-domain" lang="en">Data Analytics</p>
+      <h2>
+        <a class="project-link" href="projets/electricity-consumption/" aria-labelledby="electricity-title">
+          <span class="project-title" id="electricity-title" data-en="Analysis of electricity consumption in France">Analyse de la consommation électrique en France</span>
+          <span class="project-action" data-en="View case study" aria-hidden="true">Voir l’étude de cas</span>
+        </a>
+      </h2>
+      <p class="project-period">2019 - 2024</p>
+    </div>
+    <figure class="project-cover">
+      <img src="assets/projects/electricity-consumption/covers/cover-fr.svg"
+           data-src-en="assets/projects/electricity-consumption/covers/cover-en.svg"
+           width="800" height="600"
+           alt="Profil horaire moyen. La demande électrique moyenne est plus élevée en semaine que le week-end, notamment le matin."
+           data-alt-en="Average hourly profile. Average electricity demand is higher on weekdays than at weekends, particularly in the morning.">
+    </figure>
+    <div class="project-details">
+      <p class="project-description" data-en="Analysis of seasonal variations, hourly profiles and annual trends using éCO2mix data, with particular attention to data reliability.">Analyse des variations saisonnières, des profils horaires et de l’évolution annuelle à partir des données éCO2mix, avec une attention particulière à la fiabilité des données.</p>
+      <p class="project-tech">Python · SQL · PostgreSQL · Pandas · Matplotlib · Inkscape</p>
+    </div>
+  </article>
 </main>
 <footer class="shell site-footer">
     <span>© 2026 Jonathan Audinot</span>

@@ -5,7 +5,7 @@
   const menu = document.querySelector('.menu-toggle');
   const nav = document.querySelector('.site-nav');
   const languageButtons = document.querySelectorAll('[data-lang]');
-  const legalArticles = document.querySelectorAll('.legal article[lang]');
+  const localizedArticles = document.querySelectorAll('.legal article[lang], .study[lang]');
   const mobile = window.matchMedia('(max-width: 680px)');
   const storageKey = 'portfolioLanguage';
   const labels = {
@@ -56,9 +56,23 @@
       translationSecond: 'from knowledge comes creation.'
     }
   };
-  const homeTitle = document.title;
+  const initialTitle = document.title;
+  const englishPageTitle = root.dataset.pageTitleEn;
   const description = document.querySelector('meta[name="description"][data-description-en]');
   const frenchDescription = description?.content;
+  const localizedText = Array.from(document.querySelectorAll('[data-en]'), element => ({
+    element,
+    fr: element.textContent,
+    en: element.dataset.en
+  }));
+  const localizedAttributes = ['alt', 'src', 'title'].flatMap(attribute =>
+    Array.from(document.querySelectorAll(`[data-${attribute}-en]`), element => ({
+      element,
+      attribute,
+      fr: element.getAttribute(attribute),
+      en: element.getAttribute(`data-${attribute}-en`)
+    }))
+  );
   let language = 'fr';
   let menuOpen = false;
 
@@ -80,17 +94,34 @@
   function setLanguage(value) {
     language = value === 'en' ? 'en' : 'fr';
     root.lang = language;
-    legalArticles.forEach(article => {
+    localizedArticles.forEach(article => {
       article.hidden = article.lang !== language;
     });
     translate('[data-t]', 't', (element, text) => { element.textContent = text; });
     translate('[data-aria]', 'aria', (element, text) => element.setAttribute('aria-label', text));
     translate('[data-alt]', 'alt', (element, text) => { element.alt = text; });
+    localizedText.forEach(entry => {
+      entry.element.textContent = entry[language];
+    });
+    localizedAttributes.forEach(entry => {
+      const { element, attribute } = entry;
+      const translated = entry[language];
+      if (element.getAttribute(attribute) === translated) return;
+      if (translated === null) {
+        element.removeAttribute(attribute);
+      } else {
+        element.setAttribute(attribute, translated);
+      }
+    });
     languageButtons.forEach(button => {
       button.setAttribute('aria-pressed', String(button.dataset.lang === language));
     });
     const page = root.dataset.page;
-    document.title = page === 'home' ? homeTitle : `${labels[language][page]} | Jonathan Audinot`;
+    if (englishPageTitle) {
+      document.title = language === 'en' ? englishPageTitle : initialTitle;
+    } else {
+      document.title = page === 'home' ? initialTitle : `${labels[language][page]} | Jonathan Audinot`;
+    }
     if (description) {
       description.content = language === 'en' ? description.dataset.descriptionEn : frenchDescription;
     }
@@ -113,7 +144,10 @@
       root.classList.remove('mobile-menu');
       setMenu(false);
       if (active === menu) {
-        (nav.querySelector('[aria-current="page"]') || nav.querySelector('a')).focus();
+        const destination = nav.querySelector('[aria-current="page"]')
+          || nav.querySelector('.is-section-active')
+          || nav.querySelector('a');
+        destination.focus();
       }
     }
   }

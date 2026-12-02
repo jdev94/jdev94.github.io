@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="fr" data-page="case-study" data-project="electricity-consumption" data-page-title-en="Analysis of electricity consumption in France | Jonathan Audinot">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Analyse des variations saisonnières, des profils horaires et de l’évolution annuelle à partir des données éCO2mix, avec une attention particulière à la fiabilité des données." data-description-en="Analysis of seasonal variations, hourly profiles and annual trends using éCO2mix data, with particular attention to data reliability.">
+<title>Analyse de la consommation électrique en France | Jonathan Audinot</title>
+<link rel="canonical" href="https://jonathanaudinot.fr/projets/electricity-consumption/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Jonathan Audinot">
+<meta property="og:title" content="Analyse de la consommation électrique en France / Analysis of electricity consumption in France">
+<meta property="og:description" content="Analyse des variations saisonnières, des profils horaires et de l’évolution annuelle à partir des données éCO2mix, avec une attention particulière à la fiabilité des données. / Analysis of seasonal variations, hourly profiles and annual trends using éCO2mix data, with particular attention to data reliability.">
+<meta property="og:url" content="https://jonathanaudinot.fr/projets/electricity-consumption/">
+<meta property="og:image" content="https://jonathanaudinot.fr/assets/images/social-preview.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Monogramme JA sur une forme organique bleu pastel / JA monogram on a pastel blue organic shape">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Analyse de la consommation électrique en France / Analysis of electricity consumption in France">
+<meta name="twitter:description" content="Analyse des variations saisonnières, des profils horaires et de l’évolution annuelle à partir des données éCO2mix, avec une attention particulière à la fiabilité des données. / Analysis of seasonal variations, hourly profiles and annual trends using éCO2mix data, with particular attention to data reliability.">
+<meta name="twitter:image" content="https://jonathanaudinot.fr/assets/images/social-preview.png">
+<meta name="twitter:image:alt" content="Monogramme JA sur une forme organique bleu pastel / JA monogram on a pastel blue organic shape">
+<link rel="icon" type="image/svg+xml" href="../../assets/images/favicon.svg">
+<link rel="stylesheet" href="../../assets/css/styles.css">
+<script src="../../assets/js/main.js" defer></script>
+<script src="../../assets/js/viewer.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main" data-t="skip">Aller au contenu</a>
+<header class="shell site-header">
+  <button class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-controls="navigation" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path class="hamburger" d="M3 6H21M3 12H21M3 18H21"/><path class="close" d="M5 5L19 19M19 5L5 19"/></svg></button>
+  <nav class="site-nav" id="navigation" aria-label="Navigation principale" data-aria="nav">
+    <a href="../../index.html" data-t="home">Accueil</a>
+    <a href="../../projets.html" class="is-section-active" data-t="projects">Projets</a>
+    <a href="../../a-propos.html" data-t="about">À propos</a>
+  </nav>
+  <div class="language" role="group" aria-label="Langue" data-aria="language">
+    <button type="button" data-lang="fr" lang="fr" aria-label="Français" aria-pressed="true">FR</button>
+    <span aria-hidden="true">/</span>
+    <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
+  </div>
+</header>
+<main class="shell" id="main" tabindex="-1">
+  <article class="study" lang="fr"><a class="study-back" href="../../projets.html">← Retour aux projets</a>
+    <div class="study-hero">
+      <p class="category" lang="en">Data Analytics</p>
+      <h1>Analyse de la consommation électrique en France</h1>
+      <p class="period">2019 - 2024</p>
+      <p class="intro">Analyse des variations saisonnières, des profils horaires et de l’évolution annuelle à partir des données éCO2mix, avec une attention particulière à la fiabilité des données.</p>
+      <p class="tech">Python · SQL · PostgreSQL · Pandas · Matplotlib · Inkscape</p>
+    </div>
+    <section class="study-section">
+      <div class="study-section-heading"><span class="number" aria-hidden="true">01</span>
+        <h2>Contexte et problématique</h2>
+      </div>
+      <div class="prose">
+        <p>Ce projet personnel a été réalisé dans le cadre d'une simulation de commande pour une association fictive de vulgarisation scientifique et environnementale.</p>
+        <p>Comment la consommation électrique varie-t-elle selon le moment de l'année et de la journée ? L'étude porte sur la France métropolitaine, hors Corse, entre 2019 et 2024.</p>
+        <p>L'objectif était de présenter les principaux résultats sous la forme d'une infographie accessible à un public sans connaissances particulières en énergie ou en statistiques.</p>
+      </div>
+    </section>
+    <section class="study-section">
+      <div class="study-section-heading"><span class="number" aria-hidden="true">02</span>
+        <h2>Fiabilité des données</h2>
+      </div>
+      <div class="prose">
+        <p>Une première source officielle, <em>Consommation quotidienne brute</em>, publiée sur ODRÉ et data.gouv.fr, a fait l&#x27;objet de contrôles de qualité avec SQL avant de commencer l&#x27;analyse.</p>
+        <p>À raison d&#x27;une mesure toutes les 30 minutes, une journée standard comporte 48 observations. La source conserve toutefois ce nombre lors des changements d&#x27;heure, alors que ces journées durent 23 ou 25 heures. Cette représentation s&#x27;accompagne chaque année d&#x27;horodatages répétés ou manquants lorsqu&#x27;ils sont exprimés en temps universel coordonné (UTC).</p>
+        <p>D&#x27;autres anomalies, indépendantes des changements d&#x27;heure, ont été détectées autour du 6 décembre 2020, 2022 et 2023. Trois journées comportaient 47 observations et trois autres 49. Certaines mesures étaient associées au même horodatage malgré des valeurs de consommation différentes.</p>
+        <p>Ces anomalies introduisaient une incertitude sur la position temporelle de certaines mesures. Les informations disponibles ne permettant pas de les corriger de manière fiable, une autre source officielle a été recherchée.</p>
+        <p>Les données éCO2mix de RTE ont fait l&#x27;objet de contrôles similaires. Les anomalies de décembre n&#x27;ont pas été retrouvées, les 48 mesures attendues étaient présentes chaque jour et les données étaient définitives sur toute la période. Cette source a donc été retenue, malgré les particularités liées aux changements d&#x27;heure, communes aux deux sources.</p>
+      </div>
+      <figure class="comparison">
+        <div class="diagram">
+          <h3>Comparaison des deux sources</h3>
+          <p class="checks">Contrôles de qualité avec SQL</p>
+          <div class="sources">
+            <section class="source">
+              <p class="provider">ODRÉ</p>
+              <h4>Consommation quotidienne brute</h4>
+              <dl>
+                <div>
+                  <dt>Anomalies de décembre</dt>
+                  <dd>3 journées à 47 mesures, 3 à 49</dd>
+                </div>
+                <div>
+                  <dt>Horodatages</dt>
+                  <dd>Mesures différentes au même horodatage</dd>
+                </div>
+              </dl>
+              <div class="decision">
+                <p class="outcome">Source écartée pour cette analyse</p>
+                <p>Correction fiable impossible avec les informations disponibles.</p>
+              </div>
+            </section>
+            <section class="source">
+              <p class="provider">RTE</p>
+              <h4>éCO2mix</h4>
+              <dl>
+                <div>
+                  <dt>Anomalies de décembre</dt>
+                  <dd>Non retrouvées</dd>
+                </div>
+                <div>
+                  <dt>Complétude quotidienne</dt>
+                  <dd>48 mesures par jour</dd>
+                </div>
+              </dl>
+              <div class="decision">
+                <p class="outcome">Source retenue</p>
+                <p>Données définitives sur toute la période.</p>
+              </div>
+            </section>
+          </div>
+          <div class="common">
+            <p class="common-title">Réserve commune aux deux sources</p>
+            <p>Particularités des horodatages UTC lors des changements d’heure.</p>
+          </div>
+        </div>
+        <figcaption>Synthèse des contrôles de fiabilité des données.</figcaption>
+      </figure>
+    </section>
+    <section class="study-section">
+      <div class="study-section-heading"><span class="number" aria-hidden="true">03</span>
+        <h2>Préparation et méthodologie</h2>
+      </div>
+      <div class="prose">
+        <p>Certaines colonnes du fichier éCO2mix contenaient des valeurs textuelles incompatibles avec les types numériques attendus lors de l&#x27;importation. Les six variables utiles ont été sélectionnées avec Python et Pandas avant leur import dans PostgreSQL, sans modifier le fichier d&#x27;origine.</p>
+        <p>La source comporte une ligne par quart d&#x27;heure, mais la consommation n&#x27;est renseignée que toutes les 30 minutes. Les lignes intermédiaires non renseignées ont été retirées de la table de travail, puis des variables calendaires ont été créées. Des contrôles ont ensuite confirmé la complétude des journées et l&#x27;absence de valeurs manquantes dans les variables utilisées.</p>
+        <p>La table finale contient :</p>
+        <ul class="metrics">
+          <li><strong>105 216</strong><span>observations.</span>
+          </li>
+          <li><strong>2 192</strong><span>journées.</span>
+          </li>
+          <li><strong>48</strong><span>mesures quotidiennes.</span>
+          </li>
+        </ul>
+        <p>Les analyses descriptives ont principalement été réalisées avec SQL. Pandas a ensuite servi au calcul des indicateurs complémentaires et Matplotlib à la création des graphiques.</p>
+      </div>
+      <figure class="workflow">
+        <div class="diagram">
+          <h3>Processus méthodologique</h3>
+          <ol class="steps">
+            <li class="step"><span class="step-no" aria-hidden="true">01</span>
+            <h4>Sélection et importation</h4>
+            <p class="tool">Python · Pandas · PostgreSQL</p>
+            <p class="detail">Sélection des six variables utiles, export CSV intermédiaire et importation dans PostgreSQL.</p>
+            </li>
+            <li class="step"><span class="step-no" aria-hidden="true">02</span>
+            <h4>Préparation et contrôles</h4>
+            <p class="tool">PostgreSQL · SQL</p>
+            <p class="detail">Nettoyage, simplification de la table, création des variables temporelles et contrôles de qualité.</p>
+            </li>
+            <li class="step"><span class="step-no" aria-hidden="true">03</span>
+            <h4>Analyse descriptive</h4>
+            <p class="tool">PostgreSQL · SQL</p>
+            <p class="detail">Analyse des variations saisonnières, quotidiennes et annuelles de la consommation électrique.</p>
+            </li>
+            <li class="step"><span class="step-no" aria-hidden="true">04</span>
+            <h4>Visualisation</h4>
+            <p class="tool">Python · Pandas · Matplotlib</p>
+            <p class="detail">Agrégation des données, calcul des indicateurs, création et export des graphiques en SVG.</p>
+            </li>
+          </ol>
+        </div>
+        <figcaption>Synthèse des étapes de préparation, d’analyse et de visualisation.</figcaption>
+      </figure>
+    </section>
+    <section class="study-section">
+      <div class="study-section-heading"><span class="number" aria-hidden="true">04</span>
+        <h2>Principaux résultats</h2>
+      </div>
+      <div class="prose">
+        <p>Les résultats sont exprimés en puissance électrique moyenne appelée, en mégawatts (MW). Il s'agit du niveau moyen de puissance sur une période, et non de la quantité totale d'énergie consommée.</p>
+      </div>
+      <div class="finding finding-1">
+        <h3>Les variations saisonnières</h3>
+        <div class="finding-copy">
+          <p>Sur chacune des six années étudiées, la puissance moyenne est la plus élevée en hiver et la plus faible en été. Le profil mensuel moyen atteint son maximum en janvier et son minimum en août.</p>
+          <p>Par rapport à la moyenne globale de la période, la puissance moyenne hivernale est supérieure de 24,8 %, tandis que celle de l'été lui est inférieure de 16,2 %. Chaque année reçoit le même poids dans les profils mensuels et les moyennes saisonnières.</p>
+        </div>
+        <div class="result-visual">
+          <div class="result-metrics">
+            <div><strong>+24,8 %</strong><span>En hiver</span>
+            </div>
+            <div><strong>−16,2 %</strong><span>En été</span>
+            </div>
+          </div>
+          <p class="note">Par rapport à la moyenne globale de la période.</p>
+          <figure>
+            <div class="chart">
+              <a class="chart-variant chart-wide" href="../../assets/projects/electricity-consumption/figures/monthly-profile-fr-wide.svg" data-viewer-chart>
+              <img src="../../assets/projects/electricity-consumption/figures/monthly-profile-fr-wide.svg" width="800" height="278" alt="Maximum en janvier, 67 926 MW ; minimum en août, 41 785 MW." loading="lazy" decoding="async">
+              </a>
+              <a class="chart-variant chart-compact" href="../../assets/projects/electricity-consumption/figures/monthly-profile-fr-compact.svg" data-viewer-chart>
+              <img src="../../assets/projects/electricity-consumption/figures/monthly-profile-fr-compact.svg" width="340" height="235" alt="Maximum en janvier, 67 926 MW ; minimum en août, 41 785 MW." loading="lazy" decoding="async">
+              </a>
+            </div>
+            <figcaption>Figure 1 - Profil mensuel moyen de la puissance électrique, 2019-2024.</figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="finding finding-2">
+        <h3>Les variations quotidiennes</h3>
+        <div class="finding-copy">
+          <p>Sur l'ensemble des journées étudiées, la puissance moyenne atteint son minimum à 4 h et son maximum à midi. Après une baisse dans l'après-midi, une seconde hausse est observée en début de soirée.</p>
+          <p>La puissance moyenne est inférieure de 10,46 % le week-end par rapport aux jours de semaine. Cet écart se retrouve à toutes les heures et atteint son maximum à 8 h.</p>
+        </div>
+        <div class="result-visual">
+          <div class="result-metrics">
+            <div><strong>−10,46 %</strong><span>Le week-end par rapport à la semaine</span>
+            </div>
+          </div>
+          <figure>
+            <div class="chart">
+              <a class="chart-variant chart-wide" href="../../assets/projects/electricity-consumption/figures/hourly-profile-fr-wide.svg" data-viewer-chart>
+              <img src="../../assets/projects/electricity-consumption/figures/hourly-profile-fr-wide.svg" width="800" height="310" alt="La moyenne en semaine dépasse celle du week-end à toutes les heures. Écart maximal à 8 h." loading="lazy" decoding="async">
+              </a>
+              <a class="chart-variant chart-compact" href="../../assets/projects/electricity-consumption/figures/hourly-profile-fr-compact.svg" data-viewer-chart>
+              <img src="../../assets/projects/electricity-consumption/figures/hourly-profile-fr-compact.svg" width="340" height="252" alt="La moyenne en semaine dépasse celle du week-end à toutes les heures. Écart maximal à 8 h." loading="lazy" decoding="async">
+              </a>
+            </div>
+            <figcaption>Figure 2 - Comparaison des profils horaires moyens en semaine et le week-end, 2019-2024.</figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="finding finding-3">
+        <h3>L&#x27;évolution entre 2019 et 2024</h3>
+        <div class="finding-copy">
+          <p>La puissance moyenne annuelle atteint son niveau le plus élevé en 2019 (53 707 MW) et son minimum en 2023 (49 723 MW). Elle remonte légèrement en 2024, à 50 101 MW, soit 6,7 % de moins qu'en 2019.</p>
+          <p>Les comparaisons mensuelles révèlent des variations plus marquées : une baisse de 19,15 % en avril 2020 par rapport à avril 2019, suivie d'une hausse de 22,89 % en avril 2021 par rapport à avril 2020.</p>
+        </div>
+        <div class="result-visual">
+          <div class="result-metrics">
+            <div><strong>−6,7 %</strong><span>Entre 2019 et 2024</span>
+            </div>
+          </div>
+          <figure>
+            <div class="chart">
+              <a class="chart-variant chart-wide" href="../../assets/projects/electricity-consumption/figures/annual-evolution-fr-wide.svg" data-viewer-chart>
+              <img src="../../assets/projects/electricity-consumption/figures/annual-evolution-fr-wide.svg" width="800" height="278" alt="2019 : 53 707 MW ; 2020 : 50 840 ; 2021 : 53 492 ; 2022 : 51 387 ; 2023 : 49 723 ; 2024 : 50 101 MW." loading="lazy" decoding="async">
+              </a>
+              <a class="chart-variant chart-compact" href="../../assets/projects/electricity-consumption/figures/annual-evolution-fr-compact.svg" data-viewer-chart>
+              <img src="../../assets/projects/electricity-consumption/figures/annual-evolution-fr-compact.svg" width="340" height="235" alt="2019 : 53 707 MW ; 2020 : 50 840 ; 2021 : 53 492 ; 2022 : 51 387 ; 2023 : 49 723 ; 2024 : 50 101 MW." loading="lazy" decoding="async">
+              </a>
+            </div>
+            <figcaption>Figure 3 - Puissance électrique moyenne annuelle, 2019-2024.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+    <section class="study-section">
+      <div class="study-section-heading"><span class="number" aria-hidden="true">05</span>
+        <h2>Limites de l&#x27;analyse</h2>
+      </div>
+      <div class="prose">
+        <p>Les données agrègent différents usages électriques et ne permettent pas d'isoler la consommation des ménages. Les particularités d'horodatage liées aux changements d'heure concernent douze journées sur les 2 192 étudiées et restent à prendre en compte dans l'interprétation des résultats.</p>
+        <p>La distinction entre jours de semaine et week-ends repose sur le calendrier, sans traitement spécifique des jours fériés. Aucune donnée explicative, telle que la température ou l'activité économique, n'a été intégrée. L'analyse permet donc d'identifier des régularités et des écarts entre les périodes, sans en établir les causes.</p>
+      </div>
+    </section>
+    <section class="study-section">
+      <div class="study-section-heading"><span class="number" aria-hidden="true">06</span>
+        <h2>Livrable final</h2>
+      </div>
+      <div class="deliverable">
+        <div>
+          <p>L'infographie regroupe les résultats en trois parties : variations saisonnières, variations quotidiennes et évolution annuelle.</p>
+          <p>Les graphiques exportés en SVG depuis Matplotlib ont été assemblés dans Inkscape. Cette première expérience de conception d'infographie a nécessité plusieurs ajustements pour équilibrer la taille des graphiques et la lisibilité des textes.</p>
+          <p>Certaines illustrations décoratives ont été générées avec Magnific AI. L'illustration de l'en-tête a été retouchée manuellement avec Krita pour corriger les défauts des câbles électriques.</p>
+          <p>Une dernière vérification a porté sur la cohérence des valeurs affichées, les unités utilisées et la lisibilité de l'ensemble.</p>
+        </div>
+        <figure><a class="preview-link" href="../../assets/projects/electricity-consumption/deliverables/infographie_consommation_electrique_2019_2024.png" data-viewer-preview aria-label="Consulter l’infographie originale (PNG, FR)"><img src="../../assets/projects/electricity-consumption/deliverables/infographic-preview.webp" width="560" height="792" loading="lazy" decoding="async" alt="Infographie originale de l’analyse"></a>
+          <figcaption>Voir l’infographie originale (PNG, FR)</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="study-section">
+      <div class="study-section-heading"><span class="number" aria-hidden="true">07</span>
+        <h2>Ressources du projet</h2>
+      </div>
+      <div class="prose resources">
+        <ul>
+          <li><a class="resource-link" href="../../assets/projects/electricity-consumption/deliverables/journal_analyse_consommation_electrique.pdf" download><span class="resource-main"><span class="resource-title">Journal d&#x27;analyse complet</span><span class="resource-meta">PDF · 27 pages · FR · 954 ko</span></span><span class="resource-action"><svg class="action-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg><span>Télécharger</span></span></a>
+          </li>
+          <li><a class="resource-link" href="../../assets/projects/electricity-consumption/deliverables/infographie_consommation_electrique_2019_2024.png" download><span class="resource-main"><span class="resource-title">Infographie finale</span><span class="resource-meta">PNG · 1500 × 2121 px · FR · 829 ko</span></span><span class="resource-action"><svg class="action-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg><span>Télécharger</span></span></a>
+          </li>
+          <li><a class="resource-link" target="_blank" rel="noopener" hreflang="fr" href="https://github.com/jdev94/french-electricity-consumption-analysis"><span class="resource-main"><span class="resource-title">Dépôt GitHub</span><span class="resource-meta">Scripts SQL, notebooks Python et données préparées · FR</span></span><span class="resource-action"><svg class="action-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 3h8v8m0-8-11 11M10 3H4v17h17v-6"/></svg><span class="external-action-label">Consulter le dépôt<span class="external-tab-note">(Nouvel onglet)</span></span></span></a>
+          </li>
+          <li><a class="resource-link" target="_blank" rel="noopener" hreflang="fr" href="https://www.data.gouv.fr/datasets/consommation-quotidienne-brute"><span class="resource-main"><span class="resource-title" lang="fr">Consommation quotidienne brute</span><span class="resource-meta">ODRÉ · première source étudiée · FR</span></span><span class="resource-action"><svg class="action-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 3h8v8m0-8-11 11M10 3H4v17h17v-6"/></svg><span class="external-action-label">Consulter la source<span class="external-tab-note">(Nouvel onglet)</span></span></span></a>
+          </li>
+          <li><a class="resource-link" target="_blank" rel="noopener" hreflang="fr" href="https://www.data.gouv.fr/datasets/donnees-eco2mix-nationales-consolidees-et-definitives"><span class="resource-main"><span class="resource-title" lang="fr">Données éCO2mix nationales consolidées et définitives</span><span class="resource-meta">RTE · source retenue · FR</span></span><span class="resource-action"><svg class="action-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 3h8v8m0-8-11 11M10 3H4v17h17v-6"/></svg><span class="external-action-label">Consulter la source<span class="external-tab-note">(Nouvel onglet)</span></span></span></a>
+          </li>
+        </ul>
+        <p class="resource-attribution">Source : RTE, Données éCO2mix nationales consolidées et définitives. Données définitives 2019-2024. Licence Ouverte Etalab 2.0. Date de mise à jour du fichier source non documentée.</p>
+      </div>
+    </section>
+    <a class="study-back" href="../../projets.html">← Retour aux projets</a>
+  </article>
+  <article class="study" lang="en" hidden><a class="study-back" href="../../projets.html">← Back to projects</a>
+    <div class="study-hero">
+      <p class="category" lang="en">Data Analytics</p>
+      <h1>Analysis of electricity consumption in France</h1>
+      <p class="period">2019 - 2024</p>
+      <p class="intro">Analysis of seasonal variations, hourly profiles and annual trends using éCO2mix data, with particular attention to data reliability.</p>
+      <p class="tech">Python · SQL · PostgreSQL · Pandas · Matplotlib · Inkscape</p>
+    </div>
+    <section class="study-section">
+      <div class="study-section-heading"><span class="number" aria-hidden="true">01</span>
+        <h2>Context and research question</h2>
+      </div>
+      <div class="prose">
+        <p>This personal project was carried out as a simulated commission for a fictional association dedicated to public understanding of science and environmental issues.</p>
+        <p>How does electricity consumption vary throughout the year and throughout the day? The study covers metropolitan France, excluding Corsica, from 2019 to 2024.</p>
+        <p>The aim was to present the main findings in an infographic accessible to an audience with no specialist knowledge of energy or statistics.</p>
+      </div>
+    </section>
+    <section class="study-section">
+      <div class="study-section-heading"><span class="number" aria-hidden="true">02</span>
+        <h2>Data reliability</h2>
+      </div>
+      <div class="prose">
+        <p>An initial official data source, <em lang="fr">Consommation quotidienne brute</em> (gross daily consumption), published on ODRÉ and data.gouv.fr, was subjected to SQL-based quality checks before the analysis began.</p>
+        <p>With one measurement every 30 minutes, a standard day contains 48 observations. However, the source retains this number on days when the clocks change, even though these days last 23 or 25 hours. Each year, this representation is associated with repeated or missing timestamps when expressed in Coordinated Universal Time (UTC).</p>
+        <p>Other anomalies, unrelated to the clock changes, were detected around 6 December in 2020, 2022 and 2023. Three days contained 47 observations and three others contained 49. Some measurements shared the same timestamp despite having different consumption values.</p>
+        <p>These anomalies introduced uncertainty about the timing of certain measurements. As the available information did not allow them to be corrected reliably, another official source was sought.</p>
+        <p>RTE&#x27;s éCO2mix data underwent similar checks. The December anomalies were not found, all 48 expected measurements were present each day, and the data had final status throughout the period. This source was therefore selected despite the clock-change peculiarities found in both sources.</p>
+      </div>
+      <figure class="comparison">
+        <div class="diagram">
+          <h3>Comparison of the two sources</h3>
+          <p class="checks">SQL-based quality checks</p>
+          <div class="sources">
+            <section class="source">
+              <p class="provider">ODRÉ · Gross daily consumption</p>
+              <h4>Consommation quotidienne brute</h4>
+              <dl>
+                <div>
+                  <dt>December anomalies</dt>
+                  <dd>3 days with 47 measurements, 3 with 49</dd>
+                </div>
+                <div>
+                  <dt>Timestamps</dt>
+                  <dd>Different measurements sharing a timestamp</dd>
+                </div>
+              </dl>
+              <div class="decision">
+                <p class="outcome">Source excluded from this analysis</p>
+                <p>Reliable correction not possible with the available information.</p>
+              </div>
+            </section>
+            <section class="source">
+              <p class="provider">RTE</p>
+              <h4>éCO2mix</h4>
+              <dl>
+                <div>
+                  <dt>December anomalies</dt>
+                  <dd>Not found</dd>
+                </div>
+                <div>
+                  <dt>Daily completeness</dt>
+                  <dd>48 measurements per day</dd>
+                </div>
+              </dl>
+              <div class="decision">
+                <p class="outcome">Selected source</p>
+                <p>Final data throughout the period.</p>
+              </div>
+            </section>
+          </div>
+          <div class="common">
+            <p class="common-title">Limitation shared by both sources</p>
+            <p>UTC timestamp peculiarities during clock changes.</p>
+          </div>
+        </div>
+        <figcaption>Summary of the data reliability checks.</figcaption>
+      </figure>
+    </section>
+    <section class="study-section">
+      <div class="study-section-heading"><span class="number" aria-hidden="true">03</span>
+        <h2>Data preparation and methodology</h2>
+      </div>
+      <div class="prose">
+        <p>Some columns in the éCO2mix file contained text values that were incompatible with the numeric data types expected during import. The six relevant variables were selected using Python and Pandas before being imported into PostgreSQL, leaving the original file unchanged.</p>
+        <p>The source contains one row every 15 minutes, but consumption values are recorded only every 30 minutes. The intermediate rows without consumption values were removed from the working table, and calendar variables were then created. Further checks confirmed that all days were complete and that the variables used contained no missing values.</p>
+        <p>The final table contains:</p>
+        <ul class="metrics">
+          <li><strong>105,216</strong><span>observations.</span>
+          </li>
+          <li><strong>2,192</strong><span>days.</span>
+          </li>
+          <li><strong>48</strong><span>measurements per day.</span>
+          </li>
+        </ul>
+        <p>The descriptive analyses were carried out mainly using SQL. Pandas was then used to calculate additional indicators, and Matplotlib to create the charts.</p>
+      </div>
+      <figure class="workflow">
+        <div class="diagram">
+          <h3>Methodological process</h3>
+          <ol class="steps">
+            <li class="step"><span class="step-no" aria-hidden="true">01</span>
+            <h4>Selection and import</h4>
+            <p class="tool">Python · Pandas · PostgreSQL</p>
+            <p class="detail">Selection of the six relevant variables, intermediate CSV export and import into PostgreSQL.</p>
+            </li>
+            <li class="step"><span class="step-no" aria-hidden="true">02</span>
+            <h4>Preparation and checks</h4>
+            <p class="tool">PostgreSQL · SQL</p>
+            <p class="detail">Data cleaning, simplification of the table, creation of time variables and quality checks.</p>
+            </li>
+            <li class="step"><span class="step-no" aria-hidden="true">03</span>
+            <h4>Descriptive analysis</h4>
+            <p class="tool">PostgreSQL · SQL</p>
+            <p class="detail">Analysis of seasonal, daily and annual variations in electricity consumption.</p>
+            </li>
+            <li class="step"><span class="step-no" aria-hidden="true">04</span>
+            <h4>Visualisation</h4>
+            <p class="tool">Python · Pandas · Matplotlib</p>
+            <p class="detail">Data aggregation, calculation of indicators, creation and export of charts in SVG format.</p>
+            </li>
+          </ol>
+        </div>
+        <figcaption>Summary of the data preparation, analysis and visualisation steps.</figcaption>
+      </figure>
+    </section>
+    <section class="study-section">
+      <div class="study-section-heading"><span class="number" aria-hidden="true">04</span>
+        <h2>Main findings</h2>
+      </div>
+      <div class="prose">
+        <p>The results are expressed in terms of average electrical power demand, measured in megawatts (MW). This represents the average level of power demand over a period, rather than the total amount of energy consumed.</p>
+      </div>
+      <div class="finding finding-1">
+        <h3>Seasonal variations</h3>
+        <div class="finding-copy">
+          <p>In each of the six years studied, average power demand was highest in winter and lowest in summer. The average monthly profile reaches its maximum in January and its minimum in August.</p>
+          <p>Compared with the overall average for the period, average winter power demand is 24.8% higher, while average summer demand is 16.2% lower. Each year is given equal weight in the monthly profiles and seasonal averages.</p>
+        </div>
+        <div class="result-visual">
+          <div class="result-metrics">
+            <div><strong>+24.8%</strong><span>In winter</span>
+            </div>
+            <div><strong>−16.2%</strong><span>In summer</span>
+            </div>
+          </div>
+          <p class="note">Compared with the overall average for the period.</p>
+          <figure>
+            <div class="chart">
+              <a class="chart-variant chart-wide" href="../../assets/projects/electricity-consumption/figures/monthly-profile-en-wide.svg" data-viewer-chart>
+              <img src="../../assets/projects/electricity-consumption/figures/monthly-profile-en-wide.svg" width="800" height="278" alt="Highest in January, 67,926 MW; lowest in August, 41,785 MW." loading="lazy" decoding="async">
+              </a>
+              <a class="chart-variant chart-compact" href="../../assets/projects/electricity-consumption/figures/monthly-profile-en-compact.svg" data-viewer-chart>
+              <img src="../../assets/projects/electricity-consumption/figures/monthly-profile-en-compact.svg" width="340" height="235" alt="Highest in January, 67,926 MW; lowest in August, 41,785 MW." loading="lazy" decoding="async">
+              </a>
+            </div>
+            <figcaption>Figure 1 - Average monthly power demand, 2019-2024.</figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="finding finding-2">
+        <h3>Daily variations</h3>
+        <div class="finding-copy">
+          <p>Across all the days studied, average power demand reaches its minimum at 4 am and its maximum at noon. Following a decline in the afternoon, a second rise is observed in the early evening.</p>
+          <p>Average power demand is 10.46% lower at weekends than on weekdays. This difference is present at every hour of the day and is greatest at 8 am.</p>
+        </div>
+        <div class="result-visual">
+          <div class="result-metrics">
+            <div><strong>−10.46%</strong><span>Weekends compared with weekdays</span>
+            </div>
+          </div>
+          <figure>
+            <div class="chart">
+              <a class="chart-variant chart-wide" href="../../assets/projects/electricity-consumption/figures/hourly-profile-en-wide.svg" data-viewer-chart>
+              <img src="../../assets/projects/electricity-consumption/figures/hourly-profile-en-wide.svg" width="800" height="310" alt="Weekday demand exceeds weekend demand at every hour. Largest gap at 8 am." loading="lazy" decoding="async">
+              </a>
+              <a class="chart-variant chart-compact" href="../../assets/projects/electricity-consumption/figures/hourly-profile-en-compact.svg" data-viewer-chart>
+              <img src="../../assets/projects/electricity-consumption/figures/hourly-profile-en-compact.svg" width="340" height="252" alt="Weekday demand exceeds weekend demand at every hour. Largest gap at 8 am." loading="lazy" decoding="async">
+              </a>
+            </div>
+            <figcaption>Figure 2 - Average hourly power demand on weekdays and weekends, 2019-2024.</figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="finding finding-3">
+        <h3>Changes between 2019 and 2024</h3>
+        <div class="finding-copy">
+          <p>Annual average power demand was highest in 2019 (53,707 MW) and lowest in 2023 (49,723 MW). It rose slightly in 2024 to 50,101 MW, which was 6.7% lower than in 2019.</p>
+          <p>Monthly comparisons reveal more pronounced variations: a decrease of 19.15% in April 2020 compared with April 2019, followed by an increase of 22.89% in April 2021 compared with April 2020.</p>
+        </div>
+        <div class="result-visual">
+          <div class="result-metrics">
+            <div><strong>−6.7%</strong><span>Between 2019 and 2024</span>
+            </div>
+          </div>
+          <figure>
+            <div class="chart">
+              <a class="chart-variant chart-wide" href="../../assets/projects/electricity-consumption/figures/annual-evolution-en-wide.svg" data-viewer-chart>
+              <img src="../../assets/projects/electricity-consumption/figures/annual-evolution-en-wide.svg" width="800" height="278" alt="2019: 53,707 MW; 2020: 50,840; 2021: 53,492; 2022: 51,387; 2023: 49,723; 2024: 50,101 MW." loading="lazy" decoding="async">
+              </a>
+              <a class="chart-variant chart-compact" href="../../assets/projects/electricity-consumption/figures/annual-evolution-en-compact.svg" data-viewer-chart>
+              <img src="../../assets/projects/electricity-consumption/figures/annual-evolution-en-compact.svg" width="340" height="235" alt="2019: 53,707 MW; 2020: 50,840; 2021: 53,492; 2022: 51,387; 2023: 49,723; 2024: 50,101 MW." loading="lazy" decoding="async">
+              </a>
+            </div>
+            <figcaption>Figure 3 - Average annual power demand, 2019-2024.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+    <section class="study-section">
+      <div class="study-section-heading"><span class="number" aria-hidden="true">05</span>
+        <h2>Limitations of the analysis</h2>
+      </div>
+      <div class="prose">
+        <p>The data combine different uses of electricity and do not allow household consumption to be isolated. The timestamp peculiarities associated with clock changes affect twelve of the 2,192 days studied and must be taken into account when interpreting the results.</p>
+        <p>The distinction between weekdays and weekends is based on the calendar, with no special treatment of public holidays. No explanatory data, such as temperature or economic activity, were included. The analysis therefore identifies recurring patterns and differences between periods without establishing their causes.</p>
+      </div>
+    </section>
+    <section class="study-section">
+      <div class="study-section-heading"><span class="number" aria-hidden="true">06</span>
+        <h2>Final deliverable</h2>
+      </div>
+      <div class="deliverable">
+        <div>
+          <p>The infographic presents the findings in three sections: seasonal variations, daily variations and annual changes.</p>
+          <p>The charts were exported from Matplotlib in SVG format and assembled in Inkscape. This first experience of infographic design required several adjustments to balance chart size and text readability.</p>
+          <p>Some decorative illustrations were generated using Magnific AI. The header illustration was manually retouched in Krita to correct defects in the power lines.</p>
+          <p>A final review checked the consistency of the displayed values, the units used and the readability of the overall design.</p>
+        </div>
+        <figure><a class="preview-link" href="../../assets/projects/electricity-consumption/deliverables/infographie_consommation_electrique_2019_2024.png" data-viewer-preview aria-label="View the original infographic (PNG, French)"><img src="../../assets/projects/electricity-consumption/deliverables/infographic-preview.webp" width="560" height="792" loading="lazy" decoding="async" alt="Original French analysis infographic"></a>
+          <figcaption>View the original infographic (PNG, FR)</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="study-section">
+      <div class="study-section-heading"><span class="number" aria-hidden="true">07</span>
+        <h2>Project resources</h2>
+      </div>
+      <div class="prose resources">
+        <ul>
+          <li><a class="resource-link" href="../../assets/projects/electricity-consumption/deliverables/journal_analyse_consommation_electrique.pdf" download><span class="resource-main"><span class="resource-title">Full analysis journal</span><span class="resource-meta">PDF · 27 pages · French · 954 kB</span></span><span class="resource-action"><svg class="action-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg><span>Download</span></span></a>
+          </li>
+          <li><a class="resource-link" href="../../assets/projects/electricity-consumption/deliverables/infographie_consommation_electrique_2019_2024.png" download><span class="resource-main"><span class="resource-title">Final infographic</span><span class="resource-meta">PNG · 1500 × 2121 px · French · 829 kB</span></span><span class="resource-action"><svg class="action-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg><span>Download</span></span></a>
+          </li>
+          <li><a class="resource-link" target="_blank" rel="noopener" hreflang="fr" href="https://github.com/jdev94/french-electricity-consumption-analysis"><span class="resource-main"><span class="resource-title">GitHub repository</span><span class="resource-meta">SQL scripts, Python notebooks and prepared data · French</span></span><span class="resource-action"><svg class="action-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 3h8v8m0-8-11 11M10 3H4v17h17v-6"/></svg><span class="external-action-label">View repository<span class="external-tab-note">(New tab)</span></span></span></a>
+          </li>
+          <li><a class="resource-link" target="_blank" rel="noopener" hreflang="fr" href="https://www.data.gouv.fr/datasets/consommation-quotidienne-brute"><span class="resource-main"><span class="resource-title" lang="fr">Consommation quotidienne brute</span><span class="resource-meta">ODRÉ · initial data source examined · French</span></span><span class="resource-action"><svg class="action-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 3h8v8m0-8-11 11M10 3H4v17h17v-6"/></svg><span class="external-action-label">View source<span class="external-tab-note">(New tab)</span></span></span></a>
+          </li>
+          <li><a class="resource-link" target="_blank" rel="noopener" hreflang="fr" href="https://www.data.gouv.fr/datasets/donnees-eco2mix-nationales-consolidees-et-definitives"><span class="resource-main"><span class="resource-title" lang="fr">Données éCO2mix nationales consolidées et définitives</span><span class="resource-meta">RTE · selected data source · French</span></span><span class="resource-action"><svg class="action-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 3h8v8m0-8-11 11M10 3H4v17h17v-6"/></svg><span class="external-action-label">View source<span class="external-tab-note">(New tab)</span></span></span></a>
+          </li>
+        </ul>
+        <p class="resource-attribution">Source: RTE, National consolidated and final éCO2mix data. Final data for 2019-2024. Etalab Open Licence 2.0. Source file update date not documented.</p>
+      </div>
+    </section>
+    <a class="study-back" href="../../projets.html">← Back to projects</a>
+  </article>
+</main>
+<dialog class="viewer" data-viewer aria-labelledby="viewer-title" aria-describedby="viewer-help">
+  <div class="viewer-top">
+    <div>
+      <h2 class="viewer-heading" id="viewer-title"></h2>
+      <p class="viewer-help" id="viewer-help"></p>
+    </div>
+    <button class="viewer-close" type="button" autofocus>Fermer</button>
+  </div>
+  <div class="viewer-scroll" tabindex="0" role="region" aria-label="Visuel">
+    <div class="viewer-stage">
+      <p class="viewer-message" role="status" hidden></p>
+      <div class="viewer-error" hidden>
+        <p role="alert"></p>
+        <a></a>
+      </div>
+    </div>
+  </div>
+  <div class="viewer-controls">
+    <button type="button" data-zoom="out" aria-label="Réduire le zoom" aria-disabled="true">−</button>
+    <output class="viewer-value" aria-live="polite">100 %</output>
+    <button type="button" data-zoom="in" aria-label="Augmenter le zoom" aria-disabled="true">+</button>
+    <button type="button" data-zoom="reset" aria-disabled="true">Réinitialiser</button>
+  </div>
+</dialog>
+<footer class="shell site-footer">
+    <span>© 2026 Jonathan Audinot</span>
+    <a href="../../mentions-legales.html" data-t="legal">Mentions légales et confidentialité</a>
+</footer>
+</body>
+</html>
